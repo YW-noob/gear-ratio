@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圆盘注塑机 · 齿轮比计算</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#12151a">
+<meta name="description" content="圆盘注塑机齿轮比与齿距换算，输入即算，可添加到主屏幕离线使用。">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAElklEQVR42r1WS09bRxSemXsv9+HYJhhfMI1QukjbkBZMFBApEDUF2zQL1C7yCyIlfQQRIXVbCZq6hIZVF32orcqji5aoNGzKK11FKSJVQmiTAtmmJDG24mv7PmzfmeliqovtUlrUwGhkWVdnvjPnO985c2CFvwbs5kJglxe/A1N+09i27afsgFK6EY9TQgEAEMFyrxdC+L8cQAgRghgTAAAhRFGUC73nJVECAFhZ67PPvzQMAyEEAOA4RAillG6Ns2WSIYSUUl3X3W43pTSfz6uqen/lV8fg0AsvxWIxQRAghOl02uVysSP/KckIIdu2EUKRcCiVSvM8hxDSdT2eSNi2bdt2PJHQdR0hxPNcKpWOhEPOkX93ACHM5/O6bgxfHrw6OXHu7JnH6+umZdXVHZYlieM4juNkSaqrO2xa1uP19XNnz1ydnBi+PKjrRj6f3yIxFf4aZ/vUZyr8NT71wMjoOKXUtm1KaXRwaHpmlv13lm3b0zOz0cEhx2xkdNynHnBAnF2UA47jUql0ONQ59cMExpiFvL1aGO+EEI7jul8/PTs37/G4McabmLLLXWgtSeK9e7/H4/GuSJihE0IopcwNUwvz6Hxnvxf63v32uysej5sQUniDIgcMxeVSfpqbkxVXe3sruxpCiFKKEEIIIgQZKPvODC4NDUcvflCpqoSQkoiL6gBjTAjBGIvKvqONwcLIGF2LN38BADQ3HWMuHayjjUFR2ZfNZgkhCKFCOaFCFEWR/X6/LMsn2ttCoQ52TRbyyuraK69GnL2yuuZQTykNhTpOtLfJsuz3+xVFLioIlms1UAt5pX8gmkxqsY0N0zQdwWCMc7ncyc4uAMrUQK0aqAWg7GRnVy6Xwxg7ZqZpxjY2kkmtfyAKeUUN1DLk4ghkyev1VPp8kiQ5pCGElu4sLywsqoFqVmhqoHphYXHpzjJCyBGMJEmVPp/X61FkqTCCXW/XqFBChmlpWiqeSFiW5VQGISTYUN/S0hx7+IjneZ7nYw8ftbQ0BxvqWQ6YpWVZ8URC01KGaRUKabPQKKWyLMmyYhjGi0eOzPw45dQBhHB17f6bb/U4Kvr0k4+ff+4QUxcjJPJa92937yqKYpqGWeCjqJIJIUxnpmlNTU6Ew50YY6YTdsBxwC4EIWQGs7Pz3W+clmVpO5kyQgRBEEUxa2Ru3V4qZI+JtbnpGEMvKahbt5eyRkYURUEQHNK2qGTWqzUt9c75t9/vf48xwFoCu5TTKpwWwihqbT2eTKWvX78hSWLJq7C3zQ4AIAjCgwd/VFdXNQYbGKEfXvrIMIxnDx4sZBZjPDd/beLK9+1tf/Wr0bFvvvjqa0Hgt3sPWDf3VlTxontkbJxS2tPbBwAvuso7wqcymQxTQSaT6QifEl3lAPA9vX2U0pGxcV50eyuqSh6D0vfASUM+nxcE4eXjLdMzc/v3e7PZnCzLy0s3y71eAEBS0+qDTaZpimLZkydaVyR04+cFdqSkV+/Fo8//U+oghB6Pm40tCCHDMAYuRp2xhc0srM15PO4djy1bukxq2tMcvP5Omr+ychdHxx2B7ul0/Sd2n9on1LxJ3AAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="96x96" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAATAklEQVR42u2de3RURZ7H69at24+ku9MkTSfiSmJ0IHvkEdQhIElEd4XB1wwuD+W1sxISQJQo4wxnznp25z92kCG85bmo+IAEIs5xRJkjMSRCfOwo4ExESMAzYMgDOt1JJ/S9dWv/KO2TIRDSj9td6fy+f3AOgXtzq+7n/upXVb/fr6TUocMQCHQ9YegCEMABAjhAAAcI4AABHCCAAwRwgAAOEMABAjhAIIADBHCAAA4QwAECOEAABwjgAAEcIIADBHCAQAAHCOAAhS8yqFory7IkSWFfzhijlAIcCShJkjwej6pqSEKIhXoxQgwpCnE4HIwxgCPRyAgEAouKns4cPlxnOpZCG0/5Jee/++71PW+aTKZBwoc0SNIhMcZer6/uWHXu2DFh3+TLr07kTSx0OOy6roPlSMBhRdM0SqksyyFdyy/xeDyRuCwAh+gOKSFEkqRQ4eCXhHoVTGVBAAcI4ACBAA4QwAFKVDhkGSfw1FGSJFnGAEdYT4ax1+tjjCUkH5IkMca8Xh/GGOAIh4ypUx7CGGuaJnIPhtc63qipUx4SmQ8RH4sQ0trSWlK88GBl+ZqXV/n9XbquJwwfGGNd1/3+rjUvrzpYWV5SvLC1pZUQAnD0i4zmS83Ln1u2vmyNqmoL5s3duX2Lz9eRGHxwMny+jp3btyyYN1dVtfVla5Y/t6z5UrOAfGAxyShbu5pSSoisadr8eXMSg4+eZMyfN0fTNEJkSmnZ2tVi8kGEJQNjLEkSIYTzgRBauGiJ3W7jXZwQZBD+c84HQmjd+o3udLemaWA5bk5G8J8isR98z4y/iQjjMPjlhJBQI8puRAZ/vCAfotkPIjgZ1/ARkv3gm6iBQKDT72e6LklYUZRInlNRFEppS0uLhHFyUpLJZEII3TRwsA8yevMhlP2Qrcl2wcnoOf0blzs2KyuzvKLSZFIwxte1BHww0nXd5/P5/f7U1NRpU6csLi763X/9593jcjHGYTgu/JJbMjIef/Th0aNH2ZJtTU2XWlpaAoGAyWQihNzIJt2UjOAzS5Kk6/rD06Z6PO0ffXTELkBIUZwjwfpJRlC8c1/f8+Z17QcfQbq7u32+jpQUR2FB/swZTzww+f5bb41+Gy9cuHik6uPyigPVR2va2712u81isVBKe1LSTzJ6Dlu6rsuyXPr8iyLYj3jCESoZffARxMLr892ZnT1r1oynZs8cNeoufomu69xTiXyy0/tWp059/dbe8n37Ks40NDjs9iAioZIhIB9xG1bCI+O644uiKFevXr1yxTNs2C0vrijdvLHssUcfcbvdvKP5iN7/+9/UveW3Ct48Pd39Lw9OfurJmU6ns77+9MWL3xNCzGYzpTRUMkQbX+IDR9hk9OajYn+lz+cbNmzYr1aUbtm07mdTpyQnJ/OvLYpM9EGJruuUUrvdXpA/ac5Ts5zOlPr60xcuXKCUhkqGaHzEAY4IybiGj+G33ZaWOuTNN16dNnVKcnIypZQPMTHbruOUcENis9kK8ic9+eTMK5cvL3tmyYL5c0MlQyg+Yu1zyBi3tLRGSEZPDyA49muUyjjOW/yMMarr5Mc45AiXdK/xP4YOddHY8hFTy8H3WpcuKVlX9nLkZPAvjHuIkiTFnYxrrEhwAhzJ3YL24/LlK7XHjlsslljmU8XOcsiy7PX6pjz0r+++U65qGomh5R/QYoxplCqEPP6LmR8e/rPDYY9Zvm5MLYeiKH//+4WMjPS7x+VyywHv/qailCqEvPb6Gzt27VaUmK5oxxQOSZI0Tdt/4GBWVua43LGJF8UTdQUXdYqKl8oylmU5lsNKrGcrhBCTSSmvqAQ++k8GX+7rY5E+QeDgS4fAR6hkxCVQIQ7rHMDHgCADxWuFFPgQnwwUx70V4ENwMlB84zmAD5HJQHEP9gE+hCUDiRAJBnyISYYQcFyXD75dMkjI4LtropEhChw9+ajY/85t/3TruHG5g4QPvnO7+9XXixcvEy3xAgvVTYqiBAKBmtpPUMRpBANFvJk1tZ8EAgFFUYRKyRGo1KQkSaqqpqWlfXqs2uVyJWp+fW84JElqbW0dP7Gwra1NURRxvgqBLAff019SUuRyuXhA12CwHJIkUUpdLteSkiKv1ydUwUJRLEfQbHxeVzNkyBD+k0HikHJTceXKlXvz8oUyHlgos7G4pCg1NXVQTVXQj/FsqampiwUzHkJYDm423EOH1h2rjqXZYIwxxnTGEGM9V1Z0XUeShKUfFEvjkTexsLmlRRDjgcUxG3Oemp2amhobb4PnE/CQTyLLhBDcQ4QQIss8xJVSGoMZBP9Fqampc56aLY7xEMXnoFQ/Xls1MmckM7gIRzCkGyFENfrlV1/9rf50Q2PDiZOn1ICKEFJMypjRo7Jvz/7nnBG5Y8fKREYIRSUc+qa8Shh/U//NhEmTBSkkF384ZFn2eNofefhnlfv3Gl2eJVgS//S3Z8orDlRWHvzm9Omurm6qU4UQhPi7Z6qmyVi2Wi0jR4yYPv3nM2c8MeInd/a83Dg+MMbT/232e3865HSmxP3gHyHgaGu7/Oae3bNnzQgvBSgkMtra2lb9z5qd/7u73eu1mM1WqzWY3tjTyHMD09XV1X31aorDsfA/frnyNyvS0tIM5YM3f+++ijnzfpmWljrY4eAhx3a7/fNPa9PdbuMWvvhH+dGRqpIlzzY0NDidTl6moW9/grsgmqZ5PJ7s7OytWzY8+MBk48wbb/6l5uZ7x0/y+XyxDxoVyyHFGHd2+gvzJ6W73QbNYLkNwBhvfmXbI49Nb2pqcrlckoQ0Tbupp6nruqZpkoRcLldTU9Mjj03f/Mo2vv1hxGvjc9p0t7swf1Jnpz/uW9M46s3DoUiWZV3XCwsLfphAGmYznn/h188sedZms1ksFk3TQnqzjCFN0ywWi81me2bJs8+/8Gvjtsf4bQsLC7jXHFJnRv3TItElIxAIBAKqJKH+9D5vC8Y4L+9eFHHyYB9+xtZtO8rWrksfdoumaWF/8T8UXBh2S9nadTk5I0qKi4zwP3gn5OXdizH2eDwczf70JGPIZFKie/5c1HwOfsrVoqKFT86e0c9ek5CkM91kMo3/6b3GkfFx9dGp0x632218ySvyD0CSJJ+v44P3372/sMAg/1TX9U8/+zwQCGAJs36cZMkf4+29Fdt37HQ6ndHyZEkUzYYaUH9y5x0F+ZNEmKPzABFPe3tR8VKeRRiVT4r7jIpCioqXflZXk+JwGOFEY4wn5I0P9aovvviLGlCj+DBR/V4l6erVq5RS/mf/ZdSakiStWrX67NmGpKSkKLoIuq4nJSWdPduwatVq7kIaNPHuv4LdjqKKafQdUjl0GUGGLMvnzp3fun2X05kS9bJamqY5nSlbt+86d+4896mNWP4JVdE3YCgRxd/W3n0V7e3eCGuP3kiKorS3e/fuqzBunhV3JSYcsiwHAoGKA5VWq9m4OafVaq44UBkIBBL1SFGckGZDkqT6+m/q609brVYj4bDW15+ur//GOM8D4DBkTDl56uuuri5DFxkxxl1dXSdPfZ2oI0vC5g41NDQaHRrCgzAaGhoTtQ8TEA5uLU6cPGV0PBVjTFGUEydPIWOWdwEOoxQIBBLsFwEcIIDDePHDUBLpFwEcUZutjBk9SlVVox1SVVXHjB4Fs5UBpuzs240uzMgYk2U5O/t2sBwDbLYyetRdxq2ABU2U1WodPeoumK0MJDgYYzk5I3NyRhi3DsZXwHJyRuTkjGT/mBMFcAgtSqnJZJrxxPSurqtGwnF1xhPTTSZT3MPEAY6QR5bZs2akpDhUVTXiV6iqmpLimD1rRqKOKdGHgzFGQ5cRcFBKs7IySxY97fG0Rz0XhhDi8bSXLHo6KyvToAr/YXRj1L1vEl00zGazQfE74XkeK1e+uL/yYFNTk8ViiZZzijH2+/133JG9cuWLxnkbIfUh/89msxlFlQ8SRZuhmJRvz5w9WlMrQoAx3xVzpqTs2LZ56rTHLRZ0TVpb2LdFCKmqtmPbZmdKilABxt+eOauYFBGjz1G4qQmaRj+rO5o7dqwRmWTB1ITFJc9EmJqAfjzO+NLF71/Zusmg1ATeCV9+9dVP8woIkVFcUxOiOawwxkwmk9lsDmnwbm5uqav73CA4ZFmmlJYUF9XXny5bu86V7g47MIc/26WL35c+v9wgMoJw1NV9ruu605kWUvRrVHIvjHVI9VDEvbnq6qPG+fw8O23tH36/acuGjo6O7u5uQkhIq+qShAgh3d3dHR0dm7ZsWPuH3xuXLstvW119lPvUIXVm1B3SOM/BdF1PTk6qrqm91Nx8o7PpIx/sOB9LFxe/98fKjIyM1tZWxhAv2HLTV0UIYQy1trZmZGS898fKpYuLORkGpfVijC81N1fX1CYnJ8V9vybOcPCR6OLF76uqqrmLYNzkhVL64AOTj9dWvVC6nDHW2tbm9/t5LgUhpGeMP/+rJEl+v7+1rY0x9kLp8uO1VQ8+MNnQo+l486uqqi9e/D663kP8HdKw3QIo3tLT4YDiLb1fG5R9Eq7sExHiIQi5fLnlrbf3/e6/X6IGw8HHEe6+yUS+556777nn7r6NDb8kBu4Xwfitt/e1t7e73UOjnqU3UC0HlJqEUpN9dY3FYjlztmHHrt2xTBDqT6nJmM3aJEnasWv3mbMNMT6TfAD4HFDeGspb38R4NDae2xlb4yGCuNnYuWt3Y+M5ccwGgiM1RPgq4EiNfnWT1WptbDy38rcvocSta9DbbCCEVv72pcbGc1arVagjiASCA2OsqqrJZMqfdN/g8Tl4M/Mn3WcymVRVFSqoTJQz3vj2h8/XsXP7ln9fMM/opVKh4NB1fdy43KzM4eUVlSaTYtAe00CFoycZ8+fN0TQtUcuh3IgPTdPG5Y7NysoUio/4w9GbDOPKnwsrXkRbND7iDAeQITIf8YQDyBCcj7jBAWSIz0d84AAyBgQfcYADyBgofMQaDiBjAPERUzj4hL6z0w9khMGHLOMYL//EDg6ecCbLZNOGtQvmzwUyQuIjM3P44T8fifFmJI5lOzs7/fdNnLBg/lx1kK2BRvT5yrKqaQvmz71v4oQYn+0VO8vBGLNYzH/9699amlsefWQaD2KI/Dvg+Twxi+frZ0v5Xmvkj8RvRQh5bvmKveUVDoc9lpvVMfU5GGNWi+VI1cceT/vD06ZG/lL5/hyP59MojTsijDGq6/KPjxThkYbBQPnS519cv2FTauqQGIcxxHq2whizO+wffXQkcj74/tyrr+3ZuHFz3oTxDrudZ9bHBZHgGZQ8Za20dMUVj2dc7lhN08IbCHqSsW79Rne6O/ZpLHFY59B1PXI+uD/7+p43F5Us/eL//rL/wDud/s6ckSNsNhufE6FYRYTwjF9+kmNLS8u6DZueWVZ6pOrjP71/KCszMzw+epMRl0yF+KyQRshHkIyFi5bY7TaHw+H1eg8dOlyxv5IjYrfbg6dKG2RIgjfn1oJjsXRZ6YHKg5RSfqhxeUVlVlbIfAhCBorj3krYfFxDBk+ClWXZZrP5fL73D31YWfnupebmdPfQ9HR3cOznNjkq/i+/VdDXOXXq63UbNr+w4jcVByp1SlNSHHx0wxibTEqofIhDBop7gDEhpPlS8/LnlpWtXd2flMPeZPT00XhqWnd3t8/XkZLiKCzInznjiQcm33/rrdFv44ULF49UfVxecaD6aE17u9dut1kslmsKc4W6HCwUGUiE6PP+89E3GdcgomlaR0cHpTQjI6Mgf1JB/n0T8saPGTM6kpU3TdNOnDh5vO7TozWfHK2pbWpq4haLEHKjem3950M0MpAgqQn94aOfZFyzfIQQCgQCnX4/03VJwtVVhydOyAsjWZ5fcux4XeHkhxjTJYyTk5J4SfybTiL6w4eAZCBBEqk1TXOnu9et34gQui4fYZARfG2EkCFOpyzLV654IqxJqqqqLMtDhqTxmjv9nFvyKa7dblu4aAlCqDcfYpIhChx98xEeGf+wMPWjzY/QIQ0+T6iLUX3wISwZAsFxIz4opZGQIY6uywcvBiEmGWLB0ZsPVdUUJRHIuBEfvIFikiEcHD350Jm+vmzNa3veKFq0NAHI6M0HQ2zBvLnPla7YsGGzgGSICAfnwzXUtXXbzvPnv/vk2PGkJGtikNGTj6Qk64pfrdy//51DHxx2DXUJSAYS9tQEXdcdDvsHHx7mG9YJllQdbNQHHx6O8S58IsAR5CMqBcsFFI/pEpkMQYeVHgsViVyFgTFGqdDcw7myIIADBHCAAA4QwAGC2UoMpz9U07QwzsrjlyTqEaEAB2KM8dDOMOJ9+CVOpzMhF10GOxyMMbPZtH3Hrszhw3WmYym08ZRfcv6778xm0+DhQ6AitYY3VZK8Xq+qakhCKNT3KyHEkKIQh8MxeOAYdMNKhClog8rtGHQOKcxBYCoLAjhAAAcI4AABHCCAAwRwgAAOEMABAgEcIIADBHCAAA4QwAECOEAABwjgAAEcIIADBAI4QAAHCOAAARygmOj/AXZb4r3hKJW1AAAAAElFTkSuQmCC">
+<link rel="shortcut icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAElklEQVR42r1WS09bRxSemXsv9+HYJhhfMI1QukjbkBZMFBApEDUF2zQL1C7yCyIlfQQRIXVbCZq6hIZVF32orcqji5aoNGzKK11FKSJVQmiTAtmmJDG24mv7PmzfmeliqovtUlrUwGhkWVdnvjPnO985c2CFvwbs5kJglxe/A1N+09i27afsgFK6EY9TQgEAEMFyrxdC+L8cQAgRghgTAAAhRFGUC73nJVECAFhZ67PPvzQMAyEEAOA4RAillG6Ns2WSIYSUUl3X3W43pTSfz6uqen/lV8fg0AsvxWIxQRAghOl02uVysSP/KckIIdu2EUKRcCiVSvM8hxDSdT2eSNi2bdt2PJHQdR0hxPNcKpWOhEPOkX93ACHM5/O6bgxfHrw6OXHu7JnH6+umZdXVHZYlieM4juNkSaqrO2xa1uP19XNnz1ydnBi+PKjrRj6f3yIxFf4aZ/vUZyr8NT71wMjoOKXUtm1KaXRwaHpmlv13lm3b0zOz0cEhx2xkdNynHnBAnF2UA47jUql0ONQ59cMExpiFvL1aGO+EEI7jul8/PTs37/G4McabmLLLXWgtSeK9e7/H4/GuSJihE0IopcwNUwvz6Hxnvxf63v32uysej5sQUniDIgcMxeVSfpqbkxVXe3sruxpCiFKKEEIIIgQZKPvODC4NDUcvflCpqoSQkoiL6gBjTAjBGIvKvqONwcLIGF2LN38BADQ3HWMuHayjjUFR2ZfNZgkhCKFCOaFCFEWR/X6/LMsn2ttCoQ52TRbyyuraK69GnL2yuuZQTykNhTpOtLfJsuz3+xVFLioIlms1UAt5pX8gmkxqsY0N0zQdwWCMc7ncyc4uAMrUQK0aqAWg7GRnVy6Xwxg7ZqZpxjY2kkmtfyAKeUUN1DLk4ghkyev1VPp8kiQ5pCGElu4sLywsqoFqVmhqoHphYXHpzjJCyBGMJEmVPp/X61FkqTCCXW/XqFBChmlpWiqeSFiW5VQGISTYUN/S0hx7+IjneZ7nYw8ftbQ0BxvqWQ6YpWVZ8URC01KGaRUKabPQKKWyLMmyYhjGi0eOzPw45dQBhHB17f6bb/U4Kvr0k4+ff+4QUxcjJPJa92937yqKYpqGWeCjqJIJIUxnpmlNTU6Ew50YY6YTdsBxwC4EIWQGs7Pz3W+clmVpO5kyQgRBEEUxa2Ru3V4qZI+JtbnpGEMvKahbt5eyRkYURUEQHNK2qGTWqzUt9c75t9/vf48xwFoCu5TTKpwWwihqbT2eTKWvX78hSWLJq7C3zQ4AIAjCgwd/VFdXNQYbGKEfXvrIMIxnDx4sZBZjPDd/beLK9+1tf/Wr0bFvvvjqa0Hgt3sPWDf3VlTxontkbJxS2tPbBwAvuso7wqcymQxTQSaT6QifEl3lAPA9vX2U0pGxcV50eyuqSh6D0vfASUM+nxcE4eXjLdMzc/v3e7PZnCzLy0s3y71eAEBS0+qDTaZpimLZkydaVyR04+cFdqSkV+/Fo8//U+oghB6Pm40tCCHDMAYuRp2xhc0srM15PO4djy1bukxq2tMcvP5Omr+ychdHxx2B7ul0/Sd2n9on1LxJ3AAAAABJRU5ErkJggg==">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="齿轮比">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#f5f6f8;
+    color:#12151a;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding:52px 20px 72px;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+
+  header{margin-bottom:26px}
+  h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+  .sub{font-size:13px;color:#6b7280;margin:0;line-height:1.65}
+
+  .card{background:#fff;border:1px solid #e9ecf1;border-radius:16px;padding:22px;margin-bottom:14px}
+
+  .label{display:block;font-size:12px;color:#6b7280;margin-bottom:9px;letter-spacing:.02em}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+
+  input{
+    width:100%;
+    border:1px solid #e2e6ec;
+    border-radius:12px;
+    padding:13px 16px;
+    font-size:24px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+    color:#12151a;
+    background:#fbfcfd;
+    outline:none;
+    transition:border-color .15s, background .15s, box-shadow .15s;
+    font-family:inherit;
+  }
+  input::placeholder{color:#c8ccd4;font-weight:500}
+  input:focus{border-color:#12151a;background:#fff;box-shadow:0 0 0 3px rgba(18,21,26,.06)}
+  input.is-error{border-color:#e5484d;background:#fff5f5}
+
+  .seg{display:inline-flex;background:#f1f3f6;border-radius:12px;padding:4px}
+  .seg-btn + .seg-btn{margin-left:4px}
+  .seg-btn{
+    appearance:none;border:0;background:transparent;
+    padding:9px 22px;border-radius:9px;cursor:pointer;
+    font-size:15px;font-weight:600;color:#6b7280;
+    font-variant-numeric:tabular-nums;font-family:inherit;
+    white-space:nowrap;
+    transition:all .15s;
+  }
+  .seg-btn:hover{color:#12151a}
+  .seg-btn.is-active{background:#fff;color:#12151a;box-shadow:0 1px 2px rgba(16,24,40,.10)}
+  .seg-btn:focus-visible{outline:2px solid #12151a;outline-offset:1px}
+
+  .result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+
+  .ratio{
+    display:flex;align-items:baseline;gap:9px;
+    font-size:clamp(38px,9.5vw,54px);font-weight:700;
+    letter-spacing:-.03em;line-height:1.1;
+    font-variant-numeric:tabular-nums;
+    margin:8px 0 16px;
+  }
+  .ratio .num,.ratio .den{min-width:0;overflow-wrap:anywhere}
+  .ratio .colon{font-size:.52em;font-weight:500;color:#c3c8d1;transform:translateY(-.12em)}
+  .ratio.is-empty{color:#c8ccd4;font-size:38px}
+  .ratio.is-empty .colon,
+  .ratio.is-empty .den{display:none}
+
+  .meta{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:#6b7280}
+  .meta b{color:#12151a;font-weight:600;font-variant-numeric:tabular-nums}
+
+  .hint{font-size:12px;line-height:1.6;color:#8a909a;margin:12px 0 0;min-height:19px}
+  .hint.is-error{color:#e5484d}
+
+  .formula{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;line-height:2.05;color:#4b5563;
+    white-space:pre-wrap;overflow-wrap:anywhere;margin:0;
+  }
+  .formula .final{color:#12151a;font-weight:600}
+
+  .ghost{
+    appearance:none;border:1px solid #e2e6ec;background:#fff;color:#4b5563;
+    font-size:12px;padding:6px 13px;border-radius:8px;cursor:pointer;
+    font-family:inherit;transition:all .15s;
+  }
+  .ghost:hover{border-color:#12151a;color:#12151a}
+  .ghost:active{background:#f5f6f8}
+
+  .pitch-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .tag{font-size:10px;color:#8a909a;border:1px solid #e2e6ec;border-radius:6px;padding:2px 7px;letter-spacing:.04em;line-height:1.5}
+  .pitch-desc{font-size:12px;color:#8a909a;margin:0 0 16px;line-height:1.65}
+  .pitch-formula{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;color:#4b5563;background:#f7f8fa;border-radius:10px;
+    padding:10px 14px;margin-bottom:14px;
+  }
+  .pitch-out{margin-top:8px;font-size:12px;color:#8a909a}
+  .pitch-out b{color:#12151a;font-weight:600;font-variant-numeric:tabular-nums}
+  .pitch-warn{
+    font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;
+    border-radius:10px;padding:9px 12px;margin:14px 0 0;line-height:1.65;
+  }
+
+  /* 兼容层：老内核（如 iOS 15.4 以下微信）不认识 dialog 元素，会把它当普通块渲染，
+     这里默认隐藏，再由 .dlg-open 用 fixed 遮罩模拟原生模态行为。 */
+  dialog{
+    display:none;
+    border:0;padding:0;margin:auto;border-radius:18px;background:#fff;color:#12151a;
+    width:min(92vw,400px);box-shadow:0 28px 70px rgba(16,24,40,.24);
+  }
+  dialog[open]{display:block}
+  dialog.dlg-open{
+    display:flex;position:fixed;z-index:100;
+    top:0;right:0;bottom:0;left:0;
+    width:auto;height:auto;max-width:none;max-height:none;
+    margin:0;padding:0;border-radius:0;box-shadow:none;
+    background:rgba(18,21,26,.32);
+    align-items:center;justify-content:center;
+  }
+  dialog.dlg-open .dlg{
+    width:92vw;max-width:400px;max-height:86vh;overflow:auto;
+    background:#fff;border-radius:18px;box-shadow:0 28px 70px rgba(16,24,40,.24);
+  }
+  dialog::backdrop{background:rgba(18,21,26,.32)}
+  .dlg{padding:24px}
+  .dlg:focus{outline:none}
+  .dlg-title{font-size:16px;font-weight:600;margin:0 0 10px}
+  .dlg-body{font-size:13px;color:#4b5563;line-height:1.75;margin:0 0 8px}
+  .dlg-body b{color:#12151a;font-variant-numeric:tabular-nums}
+  .dlg-note{font-size:12px;color:#8a909a;line-height:1.7;margin:0 0 20px}
+  .dlg-actions{display:flex}
+  .dlg-actions button + button{margin-left:10px}
+  .dlg-actions button{
+    flex:1;padding:11px;border-radius:11px;font-size:13px;font-weight:600;
+    cursor:pointer;font-family:inherit;border:0;transition:opacity .15s, background .15s;
+  }
+  .dlg-actions button:focus{outline:none}
+  .dlg-actions button:focus-visible{outline:2px solid #12151a;outline-offset:2px}
+  .dlg-actions .btn-soft{background:#f1f3f6;color:#12151a}
+  .dlg-actions .btn-soft:hover{background:#e8ebf0}
+  .dlg-actions .btn-dark{background:#12151a;color:#fff}
+  .dlg-actions .btn-dark:hover{opacity:.88}
+
+  .foot{font-size:11px;color:#a8adb7;text-align:center;margin-top:22px;line-height:1.7}
+
+  @media (max-width:480px){
+    body{padding:30px 16px 48px}
+    .card{padding:18px}
+    .grid{grid-template-columns:1fr;gap:16px}
+    .seg{display:flex;width:100%}
+    .seg-btn{flex:1 1 0;min-width:0;padding:9px 0}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>圆盘注塑机齿轮比计算</h1>
+    <p class="sub">输入大齿轮、小齿轮齿数与转盘电机齿轮比，实时得出转动比</p>
+  </header>
+
+  <section class="card">
+    <div class="pitch-head">
+      <span class="label" style="margin:0">圆盘齿距换算</span>
+      <span class="tag">可选</span>
+    </div>
+    <p class="pitch-desc">按齿距把实测值换算成齿数，输入后自动填入下方大、小齿轮</p>
+
+    <div class="seg" role="radiogroup" aria-label="齿距类型" style="margin-bottom:16px">
+      <button class="seg-btn is-active" type="button" data-pitch="wide" role="radio" aria-checked="true">宽齿距</button>
+      <button class="seg-btn" type="button" data-pitch="narrow" role="radio" aria-checked="false">窄齿距</button>
+    </div>
+
+    <div class="pitch-formula" id="pitchFormula">齿数 = 输入值 ÷ 4 − 2</div>
+
+    <div class="grid" style="margin-bottom:0">
+      <div>
+        <label class="label" for="pitchBig">大齿轮实测值</label>
+        <input id="pitchBig" type="text" inputmode="decimal" placeholder="60" autocomplete="off" spellcheck="false">
+        <div class="pitch-out">换算齿数 <b id="pitchBigOut">—</b></div>
+      </div>
+      <div>
+        <label class="label" for="pitchSmall">小齿轮实测值</label>
+        <input id="pitchSmall" type="text" inputmode="decimal" placeholder="60" autocomplete="off" spellcheck="false">
+        <div class="pitch-out">换算齿数 <b id="pitchSmallOut">—</b></div>
+      </div>
+    </div>
+
+    <p class="pitch-warn" id="pitchWarn" hidden></p>
+  </section>
+
+
+  <section class="card">
+    <div class="grid">
+      <div>
+        <label class="label" for="big">大齿轮（分子）</label>
+        <input id="big" type="text" inputmode="decimal" placeholder="60" autocomplete="off" spellcheck="false">
+      </div>
+      <div>
+        <label class="label" for="small">小齿轮（分母）</label>
+        <input id="small" type="text" inputmode="decimal" placeholder="15" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <div>
+      <span class="label">转盘电机齿轮比</span>
+      <div class="seg" role="radiogroup" aria-label="转盘电机齿轮比">
+        <button class="seg-btn is-active" type="button" data-motor="12" role="radio" aria-checked="true">12</button>
+        <button class="seg-btn" type="button" data-motor="16" role="radio" aria-checked="false">16</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="result-head">
+      <span class="label" style="margin-bottom:0">计算结果</span>
+      <button id="copy" class="ghost" type="button">复制结果</button>
+    </div>
+
+    <div class="ratio is-empty" id="ratio">
+      <span class="num" id="ratioNum">—</span>
+      <span class="colon">:</span>
+      <span class="den" id="ratioDen">1</span>
+    </div>
+
+    <div class="meta">
+      <span>小数 <b id="decimal">—</b></span>
+      <span>分数 <b id="fraction">—</b></span>
+    </div>
+
+    <p class="hint" id="hint">输入大、小齿轮齿数后自动计算</p>
+  </section>
+
+  <section class="card">
+    <span class="label">计算过程</span>
+    <div class="formula" id="formula">（大齿轮 ÷ 小齿轮）×（电机齿轮比 ÷ 1）</div>
+  </section>
+
+  <p class="foot">比值 = 大齿轮 × 电机齿轮比 ÷ 小齿轮，结果自动约分</p>
+</main>
+
+<dialog id="pitchDialog">
+  <div class="dlg" tabindex="-1">
+    <h2 class="dlg-title">可能不是宽齿距圆盘</h2>
+    <p class="dlg-body" id="dlgBody"></p>
+    <p class="dlg-note">宽齿距要求大齿轮值能被 4 整除。改用窄齿距（÷ 2 − 2）通常可得到整齿数。</p>
+    <div class="dlg-actions">
+      <button class="btn-soft" id="dlgWide" type="button">保留当前结果</button>
+      <button class="btn-dark" id="dlgNarrow" type="button">改用窄齿距</button>
+    </div>
+  </div>
+</dialog>
+
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==== CORE-START 纯计算逻辑（无 DOM 依赖，可单独单测） ==== */
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { var t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+
+  // 把十进制字符串解析成 {num, den} 分数；空串返回 empty，非法返回 invalid
+  function parsePositive(str) {
+    var s = String(str == null ? '' : str).trim();
+    if (s === '') return { empty: true };
+    if (!/^\d+(\.\d+)?$/.test(s)) return { invalid: true };
+    var parts = s.split('.');
+    var dec = parts[1] || '';
+    if (dec.length > 6) return { invalid: true };
+    var scale = Math.pow(10, dec.length);
+    var num = Number(parts[0] || '0') * scale + Number(dec || '0');
+    if (!isFinite(num) || num <= 0) return { invalid: true };
+    return { num: num, den: scale };
+  }
+
+  // 比值 = (大齿轮 / 小齿轮) × (电机齿轮比 / 1)
+  function computeRatio(bigStr, smallStr, motor) {
+    var big = parsePositive(bigStr);
+    var small = parsePositive(smallStr);
+
+    if (big.empty || small.empty) return { status: 'empty' };
+    if (big.invalid) return { status: 'invalid', message: '大齿轮需为大于 0 的数字' };
+    if (small.invalid) return { status: 'invalid', message: '小齿轮需为大于 0 的数字' };
+    if (motor !== 12 && motor !== 16) return { status: 'invalid', message: '电机齿轮比只能选 12 或 16' };
+
+    var rawNum = big.num * small.den * motor;  // 分子：大齿轮 × 电机齿轮比
+    var rawDen = big.den * small.num;          // 分母：小齿轮 × 1
+    var g = gcd(rawNum, rawDen);
+
+    return {
+      status: 'ok',
+      rawNum: rawNum,
+      rawDen: rawDen,
+      num: rawNum / g,
+      den: rawDen / g,
+      value: rawNum / rawDen,
+      big: big.num / big.den,
+      small: small.num / small.den,
+      motor: motor
+    };
+  }
+
+  // 数字格式化：最多 6 位小数，去掉尾随零
+  function fmtNum(n, maxDec) {
+    if (!isFinite(n)) return '—';
+    var d = typeof maxDec === 'number' ? maxDec : 6;
+    var s = n.toFixed(d);
+    if (s.indexOf('.') > -1) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+
+  // 齿距换算：宽齿距 齿数 = 输入 ÷ 4 − 2；窄齿距 齿数 = 输入 ÷ 2 − 2
+  var PITCH = {
+    wide:   { divisor: 4, offset: 2, label: '宽齿距', formula: '齿数 = 输入值 ÷ 4 − 2' },
+    narrow: { divisor: 2, offset: 2, label: '窄齿距', formula: '齿数 = 输入值 ÷ 2 − 2' }
+  };
+
+  function isInt(n) { return Math.abs(n - Math.round(n)) < 1e-9; }
+  function cleanNum(n) { return Math.round(n * 1e9) / 1e9; }
+
+  function computeTeeth(str, mode) {
+    var cfg = PITCH[mode];
+    if (!cfg) return { status: 'invalid', message: '未知齿距类型' };
+    var p = parsePositive(str);
+    if (p.empty) return { status: 'empty' };
+    if (p.invalid) return { status: 'invalid', message: '输入值需为大于 0 的数字' };
+
+    var value = p.num / p.den;
+    var quotient = cleanNum(value / cfg.divisor);
+    return {
+      status: 'ok',
+      mode: mode,
+      divisor: cfg.divisor,
+      value: value,
+      quotient: quotient,
+      quotientIsInt: isInt(quotient),
+      teeth: cleanNum(quotient - cfg.offset),
+      teethIsInt: isInt(cleanNum(quotient - cfg.offset))
+    };
+  }
+  /* ==== CORE-END ==== */
+
+  /* ---------- 界面绑定 ---------- */
+  var bigEl = document.getElementById('big');
+  var smallEl = document.getElementById('small');
+  var ratioEl = document.getElementById('ratio');
+  var numEl = document.getElementById('ratioNum');
+  var denEl = document.getElementById('ratioDen');
+  var decEl = document.getElementById('decimal');
+  var fracEl = document.getElementById('fraction');
+  var hintEl = document.getElementById('hint');
+  var formulaEl = document.getElementById('formula');
+  var copyEl = document.getElementById('copy');
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('[data-motor]'));
+  var pitchBtns = Array.prototype.slice.call(document.querySelectorAll('[data-pitch]'));
+  var pitchFormula = document.getElementById('pitchFormula');
+  var pitchBigEl = document.getElementById('pitchBig');
+  var pitchSmallEl = document.getElementById('pitchSmall');
+  var pitchBigOut = document.getElementById('pitchBigOut');
+  var pitchSmallOut = document.getElementById('pitchSmallOut');
+  var pitchWarnEl = document.getElementById('pitchWarn');
+  var pitchDialog = document.getElementById('pitchDialog');
+  var dlgBodyEl = document.getElementById('dlgBody');
+
+  var state = { motor: 12, pitch: 'wide' };
+  var lastWarnedValue = ''; // 同一个输入值只弹一次宽齿距提示
+
+  /* 弹窗兼容层：iOS 15.4 以下的 WKWebView（含旧版微信）没有 showModal，
+     用 class 模拟模态，避免提示在微信里静默丢失。 */
+  var hasNativeDialog = typeof pitchDialog.showModal === 'function';
+
+  function dlgIsOpen() {
+    return hasNativeDialog
+      ? pitchDialog.open === true
+      : pitchDialog.classList.contains('dlg-open');
+  }
+
+  function openDlg() {
+    if (hasNativeDialog) {
+      pitchDialog.showModal();
+      var panel = pitchDialog.querySelector('.dlg');
+      if (panel) panel.focus();
+    } else {
+      pitchDialog.classList.add('dlg-open');
+    }
+  }
+
+  function closeDlg() {
+    if (hasNativeDialog) {
+      if (pitchDialog.open) pitchDialog.close();
+    } else {
+      pitchDialog.classList.remove('dlg-open');
+    }
+  }
+
+  function selectMotor(v, silent) {
+    state.motor = v;
+    segBtns.forEach(function (b) {
+      var on = Number(b.dataset.motor) === v;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (!silent) render();
+  }
+
+  function selectPitch(v, silent) {
+    state.pitch = v;
+    pitchBtns.forEach(function (b) {
+      var on = b.dataset.pitch === v;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (!silent) renderPitch();
+  }
+
+  function render() {
+    var r = computeRatio(bigEl.value, smallEl.value, state.motor);
+
+    bigEl.classList.toggle('is-error', r.status === 'invalid' && /^大齿轮/.test(r.message));
+    smallEl.classList.toggle('is-error', r.status === 'invalid' && /^小齿轮/.test(r.message));
+
+    if (r.status !== 'ok') {
+      ratioEl.classList.add('is-empty');
+      numEl.textContent = '—';
+      denEl.textContent = '1';
+      decEl.textContent = '—';
+      fracEl.textContent = '—';
+      if (r.status === 'invalid') {
+        hintEl.className = 'hint is-error';
+        hintEl.textContent = r.message;
+        formulaEl.textContent = '请修正输入后再计算';
+      } else {
+        hintEl.className = 'hint';
+        hintEl.textContent = '输入大、小齿轮齿数后自动计算';
+        formulaEl.textContent = '（大齿轮 ÷ 小齿轮）×（电机齿轮比 ÷ 1）';
+      }
+      return;
+    }
+
+    ratioEl.classList.remove('is-empty');
+    numEl.textContent = String(r.num);
+    denEl.textContent = String(r.den);
+    decEl.textContent = fmtNum(r.value, 6);
+    fracEl.textContent = r.num + ' / ' + r.den;
+    hintEl.className = 'hint';
+    hintEl.textContent = r.den === 1
+      ? '电机侧转 ' + r.num + ' 圈，转盘转 1 圈'
+      : '电机侧转约 ' + fmtNum(r.value, 2) + ' 圈，转盘转 1 圈（比值 ' + r.num + ' : ' + r.den + '）';
+
+    formulaEl.innerHTML =
+      escapeHtml('(' + fmtNum(r.big) + ' ÷ ' + fmtNum(r.small) + ') × (' + r.motor + ' ÷ 1)') + '\n' +
+      escapeHtml('= ' + fmtNum(r.rawNum, 0) + ' ÷ ' + fmtNum(r.rawDen, 0)) + '\n' +
+      escapeHtml('= ' + r.num + ' ÷ ' + r.den + '　（约分）') + '\n' +
+      '<span class="final">' + escapeHtml('比值 ' + r.num + ' : ' + r.den) + '</span>';
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* ---------- 齿距换算 ---------- */
+
+  function renderPitch() {
+    var mode = state.pitch;
+    pitchFormula.textContent = PITCH[mode].formula;
+
+    var b = computeTeeth(pitchBigEl.value, mode);
+    var s = computeTeeth(pitchSmallEl.value, mode);
+
+    pitchBigOut.textContent = b.status === 'ok' ? fmtNum(b.teeth, 4) + ' 齿' : '—';
+    pitchSmallOut.textContent = s.status === 'ok' ? fmtNum(s.teeth, 4) + ' 齿' : '—';
+
+    var msg = '';
+    if (mode === 'wide' && b.status === 'ok' && !b.quotientIsInt) {
+      msg = '大齿轮 ÷ 4 = ' + fmtNum(b.quotient, 6) + '，不是整数，可能不是宽齿距圆盘；可切换窄齿距计算。';
+    } else if (b.status === 'ok' && b.teeth <= 0) {
+      msg = '大齿轮换算结果小于等于 0，请检查输入值。';
+    } else if (b.status === 'ok' && !b.teethIsInt) {
+      msg = '大齿轮换算结果为 ' + fmtNum(b.teeth, 4) + '，不是整数，请确认输入值。';
+    } else if (s.status === 'ok' && !s.teethIsInt) {
+      msg = '小齿轮换算结果为 ' + fmtNum(s.teeth, 4) + '，不是整数，请确认输入值。';
+    }
+    pitchWarnEl.textContent = msg;
+    pitchWarnEl.hidden = msg === '';
+
+    // 换算成功即刻写入下方齿轮比输入框，无需再点按钮
+    var changed = false;
+    if (b.status === 'ok' && b.teeth > 0) {
+      var bv = fmtNum(b.teeth, 4);
+      if (bigEl.value !== bv) { bigEl.value = bv; changed = true; }
+    }
+    if (s.status === 'ok' && s.teeth > 0) {
+      var sv = fmtNum(s.teeth, 4);
+      if (smallEl.value !== sv) { smallEl.value = sv; changed = true; }
+    }
+    if (changed) render();
+  }
+
+  function openPitchDialog(b) {
+    dlgBodyEl.innerHTML = '大齿轮 <b>' + escapeHtml(fmtNum(b.value)) + '</b> ÷ 4 = <b>' +
+      escapeHtml(fmtNum(b.quotient, 6)) + '</b>，不是整数，已按宽齿距填入 <b>' +
+      escapeHtml(fmtNum(b.teeth, 4)) + '</b> 齿。';
+    openDlg();
+  }
+
+  // 大齿轮 ÷ 4 非整数时，离开该输入框后提示一次
+  function warnIfWideMismatch() {
+    if (state.pitch !== 'wide') return;
+    var b = computeTeeth(pitchBigEl.value, 'wide');
+    if (b.status === 'ok' && !b.quotientIsInt && lastWarnedValue !== pitchBigEl.value) {
+      lastWarnedValue = pitchBigEl.value;
+      openPitchDialog(b);
+    }
+  }
+
+  function copyResult() {
+    var r = computeRatio(bigEl.value, smallEl.value, state.motor);
+    if (r.status !== 'ok') { hintEl.className = 'hint is-error'; hintEl.textContent = '没有可复制的结果'; return; }
+    var text = '圆盘注塑机齿轮比：大齿轮 ' + fmtNum(r.big) + ' ÷ 小齿轮 ' + fmtNum(r.small) +
+               ' × 电机齿轮比 ' + r.motor + ' = ' + r.num + ' : ' + r.den +
+               '（小数 ' + fmtNum(r.value, 4) + '）';
+    var done = function () {
+      var old = copyEl.textContent;
+      copyEl.textContent = '已复制';
+      setTimeout(function () { copyEl.textContent = old; }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* 忽略：浏览器不支持复制 */ }
+    document.body.removeChild(ta);
+  }
+
+  bigEl.addEventListener('input', render);
+  smallEl.addEventListener('input', render);
+  copyEl.addEventListener('click', copyResult);
+  segBtns.forEach(function (b) {
+    b.addEventListener('click', function () { selectMotor(Number(b.dataset.motor)); });
+  });
+  pitchBtns.forEach(function (b) {
+    b.addEventListener('click', function () { selectPitch(b.dataset.pitch); });
+  });
+  pitchBigEl.addEventListener('input', renderPitch);
+  pitchSmallEl.addEventListener('input', renderPitch);
+  pitchBigEl.addEventListener('blur', warnIfWideMismatch);
+  document.getElementById('dlgWide').addEventListener('click', function () {
+    closeDlg(); // 保留已按宽齿距填入的结果
+  });
+  document.getElementById('dlgNarrow').addEventListener('click', function () {
+    closeDlg();
+    selectPitch('narrow'); // 切换后按窄齿距重算并自动填入
+  });
+  pitchDialog.addEventListener('click', function (e) {
+    if (e.target === pitchDialog) closeDlg();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !dlgIsOpen()) { e.preventDefault(); copyResult(); }
+  });
+
+  selectMotor(12, true);
+  selectPitch('wide', true);
+  render();
+  renderPitch();
+
+  /* ---------- 页面自检（仅 ?selftest=1 时执行，不影响正常使用） ---------- */
+  function runSelfTest() {
+    var total = 0, failures = [];
+    function check(cond, msg) { total++; if (!cond) failures.push(msg); }
+
+    // 一、齿轮比
+    var cases = [
+      ['60', '15', 12, 48, 1],
+      ['100', '25', 16, 64, 1],
+      ['17', '12', 16, 68, 3],
+      ['20', '30', 12, 8, 1],
+      ['1.5', '0.5', 12, 36, 1],
+      ['0.75', '2.5', 16, 24, 5]
+    ];
+    cases.forEach(function (c) {
+      var r = computeRatio(c[0], c[1], c[2]);
+      check(r.status === 'ok' && r.num === c[3] && r.den === c[4],
+        '比值 ' + c.slice(0, 3).join('/') + ' → ' +
+        (r.status === 'ok' ? r.num + '/' + r.den : r.status) + '，期望 ' + c[3] + '/' + c[4]);
+    });
+
+    check(computeRatio('0', '10', 12).status === 'invalid', '大齿轮 0 应判为非法');
+    check(computeRatio('abc', '10', 12).status === 'invalid', '非数字应判为非法');
+    check(computeRatio('10', '', 12).status === 'empty', '空输入应为待输入态');
+
+    // 二、齿距换算
+    check(computeTeeth('60', 'wide').teeth === 13, '宽齿距 60 应为 13，实为 ' + computeTeeth('60', 'wide').teeth);
+    check(computeTeeth('100', 'wide').teeth === 23, '宽齿距 100 应为 23，实为 ' + computeTeeth('100', 'wide').teeth);
+    check(computeTeeth('60', 'narrow').teeth === 28, '窄齿距 60 应为 28，实为 ' + computeTeeth('60', 'narrow').teeth);
+    check(computeTeeth('15', 'narrow').teeth === 5.5, '窄齿距 15 应为 5.5，实为 ' + computeTeeth('15', 'narrow').teeth);
+    check(computeTeeth('62', 'wide').teeth === 13.5 && computeTeeth('62', 'wide').quotientIsInt === false,
+      '宽齿距 62 商应为 15.5（非整数）且齿数 13.5');
+    check(computeTeeth('62', 'narrow').quotientIsInt === true, '窄齿距 62 ÷ 2 = 31 应为整数');
+    check(computeTeeth('0', 'wide').status === 'invalid', '齿距输入 0 应判为非法');
+    check(computeTeeth('', 'wide').status === 'empty', '齿距空输入应为待输入态');
+
+    // 三、真实 DOM 交互：齿轮比
+    bigEl.value = '60'; smallEl.value = '15'; selectMotor(12, true); render();
+    check(numEl.textContent === '48' && denEl.textContent === '1',
+      'DOM 60/15/12 应为 48:1，实为 ' + numEl.textContent + ':' + denEl.textContent);
+
+    bigEl.value = '17'; smallEl.value = '12';
+    document.querySelector('[data-motor="16"]').click();
+    check(numEl.textContent === '68' && denEl.textContent === '3' && decEl.textContent === '22.666667',
+      'DOM 17/12/16 应为 68:3 / 22.666667，实为 ' + numEl.textContent + ':' + denEl.textContent + ' / ' + decEl.textContent);
+
+    // 四、齿距输入即自动填入（60、60 → 13、13，比值同步重算）
+    selectMotor(12, true);
+    selectPitch('wide', true);
+    pitchBigEl.value = '60'; pitchSmallEl.value = '60';
+    pitchBigEl.dispatchEvent(new Event('input'));
+    check(bigEl.value === '13' && smallEl.value === '13',
+      '宽齿距 60/60 应自动填入 13 / 13，实为 ' + bigEl.value + ' / ' + smallEl.value);
+    check(pitchBigOut.textContent === '13 齿', '换算齿数应显示 13 齿，实为 ' + pitchBigOut.textContent);
+    check(numEl.textContent === '12' && denEl.textContent === '1',
+      '自动填入 13/13 后比值应为 12:1，实为 ' + numEl.textContent + ':' + denEl.textContent);
+
+    // 五、大齿轮 62 ÷ 4 非整数：仍自动填入 13.5，离开输入框弹提示，切窄齿距后重填 29/28
+    pitchBigEl.value = '62'; pitchSmallEl.value = '60';
+    pitchBigEl.dispatchEvent(new Event('input'));
+    check(bigEl.value === '13.5', '宽齿距 62 应自动填入 13.5，实为 ' + bigEl.value);
+    pitchBigEl.dispatchEvent(new Event('blur'));
+    check(dlgIsOpen(), '大齿轮 62 ÷ 4 非整数时离开输入框应弹出提示');
+    if (dlgIsOpen()) {
+      check(dlgBodyEl.textContent.indexOf('15.5') > -1, '弹窗正文应显示 62 ÷ 4 = 15.5');
+      document.getElementById('dlgNarrow').click();
+      check(state.pitch === 'narrow' && bigEl.value === '29' && smallEl.value === '28',
+        '切窄齿距后应自动填入 29 / 28，实为 ' + bigEl.value + ' / ' + smallEl.value + '（类型 ' + state.pitch + '）');
+    }
+
+    var report = failures.length === 0
+      ? 'PASS ' + total + '/' + total
+      : 'FAIL ' + (total - failures.length) + '/' + total + '：' + failures.join(' | ');
+    document.documentElement.setAttribute('data-selftest', report);
+    if (window.console) console.log('[selftest] ' + report);
+
+    // 复位
+    closeDlg();
+    pitchBigEl.value = ''; pitchSmallEl.value = '';
+    bigEl.value = ''; smallEl.value = '';
+    selectMotor(12, true); selectPitch('wide', true);
+    render(); renderPitch();
+  }
+
+  if (new URLSearchParams(location.search).has('selftest')) {
+    try { runSelfTest(); } catch (e) {
+      document.documentElement.setAttribute('data-selftest', 'FAIL: 自检异常 ' + e.message);
+    }
+  }
+})();
+</script>
+
+<script>
+/* 注册离线缓存：仅在 https 或本机调试下生效，file:// 打开时自动跳过，不影响双击使用 */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var h = location.hostname;
+  var ok = location.protocol === 'https:' || h === 'localhost' || h === '127.0.0.1';
+  if (!ok) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+    /* 申请持久化存储：让浏览器不因“空间不足”自动清理离线缓存。
+       已添加到主屏幕的站点在安卓 Chromium 内核上通常直接授予；被拒绝也不影响离线使用。 */
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persisted().then(function (already) {
+          if (already) return;
+          navigator.storage.persist().then(function (granted) {
+            if (window.console) console.log('[storage] 持久化=' + granted);
+          }).catch(function () {});
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
